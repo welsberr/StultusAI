@@ -8,6 +8,20 @@ A local-first research collaboration toolkit for checking existing findings, pur
 
 Replication is a foundation. StultusAI helps a team identify what has been reproduced, what remains uncertain, and what new question follows. It combines a small working utility with reusable agent skills and guides for [GroundRecall](https://github.com/welsberr/GroundRecall), [ClaimWright](https://github.com/welsberr/ClaimWright), and optional research tools.
 
+## Field notes
+
+A useful question can arise in the middle of a paragraph. Field notes gives readers a place to capture it while the passage is still in view. A researcher can record an idea or objection, and an AI collaborator can consult the same local inbox, follow the thread and record what it found. The result is a working record that can carry a question across research sessions and revisions.
+
+![The field-notes reader displays a synthetic research brief beside a new note and a saved question.](docs/images/field-notes-reading.png)
+
+Open a PDF, Markdown, plain text or HTML document from the workspace. Select a passage and save a note with its document path, page, quotation and fingerprint. **Open passage** returns to the recorded page. The reader warns when the document has changed since the note was saved.
+
+Notes can be developed through replies, marked resolved and reopened. For example, a collaborator can respond to a question with the observation needed to settle it. The command-line inbox exposes the same records to an assistant working in the workspace.
+
+![A saved field note with a collaborator's response about following families into the next generation.](docs/images/field-notes-discussion.png)
+
+The screenshots use a synthetic example. Notes are stored locally as JSON and are not automatically synchronized or encrypted. The browser is intended for a trusted local machine. Avoid simultaneous CLI and browser writes. Notes provide context for collaboration and do not themselves authorize actions or publication. See the [field-notes guide](docs/field-notes.md) for setup, supported formats and limitations.
+
 ## Try it
 
 Python 3.10 or newer is required for the included command line utility. From this repository:
