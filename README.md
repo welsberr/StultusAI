@@ -22,6 +22,10 @@ Notes can be developed through replies, marked resolved and reopened. For exampl
 
 The screenshots use a synthetic example. Notes are stored locally as JSON and are not automatically synchronized or encrypted. The browser is intended for a trusted local machine. Avoid simultaneous CLI and browser writes. Notes provide context for collaboration and do not themselves authorize actions or publication. See the [field-notes guide](docs/field-notes.md) for setup, supported formats and limitations.
 
+### High-priority human action items
+
+An assistant can flag a decision or passage where human input would move the work forward. Each item can explain why it matters, compare options and consequences, identify a recommendation and provide a script to copy for review. Decisions, deferrals and follow-up are kept as a history. The app does not run suggested scripts. See the [field-notes guide](docs/field-notes.md#human-action-items) for the JSON format and commands.
+
 ## Try it
 
 Python 3.10 or newer is required for the included command line utility. From this repository:

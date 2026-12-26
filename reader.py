@@ -10,6 +10,7 @@ import secrets
 import subprocess
 import threading
 import webbrowser
+import action_items
 
 class Text(HTMLParser):
     def __init__(self):
@@ -77,9 +78,11 @@ def serve(root, port=0, browse=True):
             try:
                 if u.path == '/':
                     return self.reply(200, (Path(__file__).parent/'web/index.html').read_bytes(), 'text/html; charset=utf-8')
-                if u.path in ('/app.js','/style.css'):
+                if u.path in ('/app.js','/style.css','/actions.js'):
                     path = Path(__file__).parent/'web'/u.path[1:]
                     return self.reply(200, path.read_bytes(), 'text/javascript; charset=utf-8' if u.path.endswith('.js') else 'text/css; charset=utf-8')
+                if u.path == '/api/actions':
+                    return self.reply(200, action_items.read_all(root/'action-items'))
                 if u.path == '/api/files':
                     return self.reply(200, files(root))
                 if u.path == '/original':
@@ -100,7 +103,7 @@ def serve(root, port=0, browse=True):
             except (ValueError, OSError, subprocess.SubprocessError) as e:
                 return self.reply(400, {'error':str(e)})
         def do_POST(self):
-            if self.path != '/api/notes' or self.headers.get('Host') != host or self.headers.get('Origin') != 'http://'+host or self.headers.get('Content-Type') != 'application/json':
+            if self.path not in ('/api/notes','/api/actions') or self.headers.get('Host') != host or self.headers.get('Origin') != 'http://'+host or self.headers.get('Content-Type') != 'application/json':
                 return self.reply(403, {'error':'forbidden'})
             try:
                 n = int(self.headers.get('Content-Length','0'))
@@ -110,6 +113,13 @@ def serve(root, port=0, browse=True):
                 if not isinstance(request, dict):
                     raise ValueError('invalid body')
                 with lock:
+                    if self.path == '/api/actions':
+                        if request.get('action') == 'create':
+                            item = action_items.create(root/'action-items', request.get('item'))
+                        elif request.get('action') == 'status':
+                            item = action_items.disposition(root/'action-items', request.get('id'), request.get('status'), request.get('note'), request.get('choice',''))
+                        else: raise ValueError('unknown action')
+                        return self.reply(200, item)
                     if request.get('action') == 'create':
                         text = request.get('text','')
                         if not isinstance(text,str) or not text.strip():

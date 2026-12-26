@@ -4,7 +4,7 @@
 <label for="page">Page</label><input id="page" type="number" min="1" value="1"><button id="go">Go</button><span id="count"></span>
 <label for="search">Find on page</label><input id="search" type="search"><button id="find">Find</button>
 <pre id="document" tabindex="0"></pre></section>
-<aside><h2>New note</h2><p>Select a passage in the document before saving. A note can also refer to the whole page.</p>
+<aside><div id="human-actions"></div><h2>New note</h2><p>Select a passage in the document before saving. A note can also refer to the whole page.</p>
 <label for="note">Your observation</label><textarea id="note" rows="5"></textarea><button id="save">Save note</button><p id="message" role="status"></p>
 <h2>Research notes</h2><label><input type="checkbox" id="closed"> Show closed notes</label><div id="notes"></div></aside></main>
-<script src="/app.js"></script></body></html>
+<script src="/app.js"></script><script src="/actions.js"></script></body></html>

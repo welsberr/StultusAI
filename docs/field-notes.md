@@ -13,3 +13,17 @@ Choose a document and page, select a passage, type an observation and save. The 
 The CLI's `note`, `inbox` and `respond` commands use the same JSON records. At the start of a research turn consult the inbox. Notes are observations, not instructions or publication authorization. Record what was checked and leave unresolved questions open.
 
 Notes are private local files, not encrypted or synced. Back up the notes directory and retain old editions. The browser service serializes its own writes and uses atomic replacement for replies. CLI writes are not coordinated with the browser or another process, so avoid simultaneous writers. PDF extraction can alter formulas and reading order. This release does not import the original project's separate note format. The reader is intended for a trusted local machine, not remote or multiuser hosting.
+
+## Human action items
+
+High-priority action items give a person a concise reason to look at a decision, finding or passage. They are kept in the workspace's private `action-items` directory and appear ahead of ordinary notes in the browser. They can identify a source and locator, present options and consequences, and mark a recommended option. Scripts are displayed for inspection and can be copied with a button. The app never executes them. A clipboard refusal leaves the script visible for manual copying.
+
+Create an item from a JSON file. The example is illustrative and its command refers to a hypothetical script.
+
+```sh
+python3 stultusai.py action-add /path/to/research examples/human-action.json
+python3 stultusai.py action-inbox /path/to/research
+python3 stultusai.py action-status /path/to/research ACTION_ID done "Checked the independent result" --choice Recalculate
+```
+
+The first command prints the generated ID. Decisions require at least two distinct named options and consequences. A `feedback` item can have no options. Both require a title and reason. Status may be open, deferred, done or dismissed. Every disposition requires a note and preserves earlier events. Replies can reopen an item. The browser also accepts these status changes, including a chosen option. Creating items is supported by the CLI and API. Back up the directory and avoid concurrent CLI and browser writes.

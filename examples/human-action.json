@@ -1,0 +1,22 @@
+{
+  "kind": "decision",
+  "title": "Choose the next independent check",
+  "why": "An independent check can resolve the main uncertainty before the draft is revised.",
+  "context": "The current calculation depends on an assumed response rate.",
+  "source": "editions/research-brief.md",
+  "locator": "page 1",
+  "quote": "",
+  "recommendation": "Recalculate",
+  "options": [
+    {
+      "name": "Recalculate",
+      "consequence": "Tests the arithmetic using a second implementation; it does not add biological evidence.",
+      "script": "python3 checks/independent_calculation.py"
+    },
+    {
+      "name": "Request data",
+      "consequence": "Could test the assumed response rate, but may take longer and needs the author's permission before sending a request.",
+      "script": ""
+    }
+  ]
+}

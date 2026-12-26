@@ -18,6 +18,9 @@ def main():
     q = sub.add_parser("serve"); q.add_argument("path"); q.add_argument("--port", type=int, default=0); q.add_argument("--no-browser", action="store_true")
     q = sub.add_parser("recall"); q.add_argument("path"); q.add_argument("query"); q.add_argument("--limit", type=int, default=5)
     q = sub.add_parser("claimwright"); q.add_argument("path"); q.add_argument("action", choices=["check", "publication"]); q.add_argument("arguments", nargs=argparse.REMAINDER)
+    q = sub.add_parser("action-add"); q.add_argument("path"); q.add_argument("json_file", help="JSON file or - for stdin")
+    q = sub.add_parser("action-inbox"); q.add_argument("path"); q.add_argument("--all", action="store_true")
+    q = sub.add_parser("action-status"); q.add_argument("path"); q.add_argument("id"); q.add_argument("status", choices=["open","deferred","done","dismissed"]); q.add_argument("note"); q.add_argument("--choice", default="")
     a = p.parse_args(); root = Path(a.path)
     notes = root / "notes"
     if a.cmd == "init":
@@ -25,7 +28,7 @@ def main():
         if any(root.iterdir()): p.error("workspace must be empty")
         for d in ("notes", "sources", "claims", "reviews", "editions", "experiments", "deliverables", "private"):
             (root / d).mkdir()
-        (root / ".gitignore").write_text("private/\nnotes/\nsources/\nexperiments/\nstultusai.local.json\n")
+        (root / ".gitignore").write_text("private/\nnotes/\nsources/\nexperiments/\naction-items/\nstultusai.local.json\n")
         (root / "stultusai.example.json").write_text(json.dumps({"groundrecall_command":"groundrecall","groundrecall_workspace":"/path/to/groundrecall-workspace","claimwright_checkout":"/path/to/ClaimWright","cargo_command":"cargo"}, indent=2)+"\n")
         (root / "PROJECT.md").write_text("# Research project\n\nQuestion: \n\nScope and target: \n\nCurrent edition: \n\nNext decision: \n")
         (root / "claims" / "TEMPLATE.md").write_text("# Claim\n\nStatement and scope:\n\nAssumptions:\n\nSource and access level:\n\nEvidence and checks:\n\nRivals and limits:\n\nStatus: exploratory\n")
@@ -33,6 +36,20 @@ def main():
         return
     if not (root / "PROJECT.md").is_file(): p.error("not a StultusAI workspace")
     notes.mkdir(exist_ok=True)
+    if a.cmd.startswith("action-"):
+        import action_items
+        directory = root / "action-items"
+        try:
+            if a.cmd == "action-add":
+                data = json.load(sys.stdin) if a.json_file == "-" else json.loads(Path(a.json_file).read_text(encoding="utf-8"))
+                print(json.dumps(action_items.create(directory, data), ensure_ascii=False))
+            elif a.cmd == "action-inbox":
+                print(json.dumps([x for x in action_items.read_all(directory) if a.all or x["status"] in ("open", "deferred")], ensure_ascii=False, indent=2))
+            else:
+                print(json.dumps(action_items.disposition(directory, a.id, a.status, a.note, a.choice), ensure_ascii=False))
+        except (ValueError, OSError, KeyError, json.JSONDecodeError) as e:
+            p.error(str(e))
+        return
     if a.cmd == "serve":
         from reader import serve
         serve(root, a.port, not a.no_browser)
