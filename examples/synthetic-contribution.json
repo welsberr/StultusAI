@@ -1,0 +1,15 @@
+{
+  "schema_version": "stultusai.contribution.v1",
+  "id": "synthetic-example-1",
+  "project": "two-pair-pilot",
+  "human": "synthetic-researcher-a",
+  "assistant": "synthetic-assistant-a",
+  "claim": "The example observation requires independent review.",
+  "state": "exploratory",
+  "release": "internal",
+  "source_refs": [
+    {"reference": "synthetic:source-1", "access": "unverified", "locator": "section 1"}
+  ],
+  "revision": "synthetic:revision-1",
+  "limitations": "Invented data for workflow testing only."
+}

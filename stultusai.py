@@ -21,6 +21,17 @@ def main():
     q = sub.add_parser("action-add"); q.add_argument("path"); q.add_argument("json_file", help="JSON file or - for stdin")
     q = sub.add_parser("action-inbox"); q.add_argument("path"); q.add_argument("--all", action="store_true")
     q = sub.add_parser("action-status"); q.add_argument("path"); q.add_argument("id"); q.add_argument("status", choices=["open","deferred","done","dismissed"]); q.add_argument("note"); q.add_argument("--choice", default="")
+    q = sub.add_parser("broker", help="Read broker capabilities or receive into verified quarantine")
+    q.add_argument("path")
+    b = q.add_subparsers(dest="broker_action", required=True)
+    b.add_parser("info")
+    d = b.add_parser("catalog-discover")
+    d.add_argument("--query", default=""); d.add_argument("--realm", required=True); d.add_argument("--scope", required=True)
+    d.add_argument("--limit", type=int, default=20)
+    d = b.add_parser("bundle-pull")
+    d.add_argument("--subscription", required=True); d.add_argument("--local-subscription", required=True)
+    d.add_argument("--verification-key-file", required=True); d.add_argument("--key-id", required=True)
+    d.add_argument("--after-cursor", default="")
     a = p.parse_args(); root = Path(a.path)
     notes = root / "notes"
     if a.cmd == "init":
@@ -29,7 +40,7 @@ def main():
         for d in ("notes", "sources", "claims", "reviews", "editions", "experiments", "deliverables", "private"):
             (root / d).mkdir()
         (root / ".gitignore").write_text("private/\nnotes/\nsources/\nexperiments/\naction-items/\nstultusai.local.json\n")
-        (root / "stultusai.example.json").write_text(json.dumps({"groundrecall_command":"groundrecall","groundrecall_workspace":"/path/to/groundrecall-workspace","claimwright_checkout":"/path/to/ClaimWright","cargo_command":"cargo"}, indent=2)+"\n")
+        (root / "stultusai.example.json").write_text(json.dumps({"groundrecall_command":"groundrecall","groundrecall_workspace":"/path/to/groundrecall-workspace","claimwright_checkout":"/path/to/ClaimWright","cargo_command":"cargo","broker_command":"groundrecall-broker","broker_url":"https://broker.example.invalid","broker_token_file":"/path/to/private/token"}, indent=2)+"\n")
         (root / "PROJECT.md").write_text("# Research project\n\nQuestion: \n\nScope and target: \n\nCurrent edition: \n\nNext decision: \n")
         (root / "claims" / "TEMPLATE.md").write_text("# Claim\n\nStatement and scope:\n\nAssumptions:\n\nSource and access level:\n\nEvidence and checks:\n\nRivals and limits:\n\nStatus: exploratory\n")
         print("Created", root)
@@ -54,6 +65,15 @@ def main():
         from reader import serve
         serve(root, a.port, not a.no_browser)
         return
+    if a.cmd == "broker":
+        import broker_adapter
+        config_file = root / "stultusai.local.json"
+        if not config_file.is_file(): p.error("copy stultusai.example.json to stultusai.local.json and configure broker settings")
+        try:
+            config = json.loads(config_file.read_text(encoding="utf-8"))
+            sys.exit(broker_adapter.run(root, config, a))
+        except (ValueError, OSError, json.JSONDecodeError) as e:
+            p.error(str(e))
     if a.cmd in ("recall", "claimwright"):
         config_file = root / "stultusai.local.json"
         if not config_file.is_file(): p.error("copy stultusai.example.json to stultusai.local.json and configure the tool paths")

@@ -42,6 +42,12 @@ Replace NOTE_ID with the printed ID. Use a new or empty directory. The notes are
 
 Start with [stack setup](docs/stack.md), then follow the [research cycle](docs/workflow.md). Start the browser reader with `python3 stultusai.py serve /tmp/example-research`. The included skills in `skills/` can be copied into a compatible assistant's skill directory after review. [Field notes](docs/field-notes.md) explains the browser reader and CLI.
 
+## Collaborating across workspaces
+
+Each human–assistant pair can maintain a local workspace and prepare a [contribution manifest](docs/contributions.md) with its source references, access depth, revision and limitations. The manifest is a local proposal. Review what it reveals before sharing.
+
+The [GroundRecall broker adapter](docs/broker-adapter.md) supports capability queries, scoped catalog discovery and receiving bundles into a verified private quarantine. A receiver reviews the material separately. These commands do not publish, acknowledge, merge or promote contributions. The [broker operations guide](docs/broker-operations.md) covers the synthetic service and recovery utility.
+
 ## What works and what remains manual
 
 The CLI initializes workspaces, manages notes, starts the browser reader and invokes configured GroundRecall and ClaimWright commands. Install those projects separately and configure their paths as described in [stack setup](docs/stack.md). StultusAI does not verify proofs or approve publication. See [roadmap](docs/roadmap.md) for the next capabilities.
