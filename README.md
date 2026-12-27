@@ -44,9 +44,9 @@ Start with [stack setup](docs/stack.md), then follow the [research cycle](docs/w
 
 ## Collaborating across workspaces
 
-Each human–assistant pair can maintain a local workspace and prepare a [contribution manifest](docs/contributions.md) with its source references, access depth, revision and limitations. The manifest is a local proposal. Review what it reveals before sharing.
+Each human–assistant pair can maintain a local workspace and prepare a [contribution manifest](docs/contributions.md) with its source references, access depth, revision and limitations. A separate offline exporter can map one reviewed manifest into a GroundRecall change bundle for an approved subscription. Review its entire contents before explicitly submitting it.
 
-The [GroundRecall broker adapter](docs/broker-adapter.md) supports capability queries, scoped catalog discovery and receiving bundles into a verified private quarantine. A receiver reviews the material separately. These commands do not publish, acknowledge, merge or promote contributions. The [broker operations guide](docs/broker-operations.md) covers the synthetic service and recovery utility.
+The [GroundRecall broker adapter](docs/broker-adapter.md) supports capability queries, scoped catalog discovery and receiving bundles into a verified private quarantine. A receiver reviews the material separately. The [review ledger](docs/review-receipts.md) records decisions against a specific contribution version and flags disagreements. These commands do not publish, acknowledge, merge or promote contributions. The [broker operations guide](docs/broker-operations.md) covers the synthetic service and recovery utility.
 
 ## What works and what remains manual
 
